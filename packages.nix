@@ -1,4 +1,3 @@
-# Danh sách package cài đặt toàn hệ thống.
 { pkgs, ... }:
 
 {

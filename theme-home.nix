@@ -1,4 +1,3 @@
-# Cursor theme (mở rộng thêm GTK/icon theme ở đây nếu cần sau này).
 { pkgs, ... }:
 
 {

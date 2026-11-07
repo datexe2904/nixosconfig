@@ -38,7 +38,7 @@
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/6fc1975e-36ce-4b7e-9630-bbccf4761b43"; }
+    [ { device = "/dev/disk/by-partuuid/7b938819-b627-4db0-8061-f7547c991efb"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

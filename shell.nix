@@ -1,4 +1,3 @@
-# Cấu hình shell: bash tự động exec vào fish, fish aliases.
 { pkgs, ... }:
 
 {

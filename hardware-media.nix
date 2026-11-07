@@ -1,4 +1,3 @@
-# Graphics, video acceleration, Wayland env vars, bluetooth, power management.
 { pkgs, ... }:
 
 {

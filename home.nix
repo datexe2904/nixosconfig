@@ -20,10 +20,5 @@
     vlc cava cmatrix figlet htop btop
 kdePackages.fcitx5-configtool     hw-probe spotify-player 
   ];
-
-  # i18n.inputMethod đã được gộp về configuration.nix -> input-method.nix
-  # (system-level), không khai báo lại ở đây để tránh xung đột addon list
-  # giữa Lotus / bamboo / unilume.
-
   programs.home-manager.enable = true;
 }

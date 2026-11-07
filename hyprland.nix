@@ -1,55 +1,33 @@
-# Cấu hình Hyprland qua module Home Manager chính thức (wayland.windowManager.hyprland).
-# Toàn bộ config được viết trực tiếp bằng Lua (configType = "lua") trong `extraConfig`,
-# thay vì attrset Nix -> dùng được full API Lua (hl.config, hl.dsp, hl.on, ...).
-#
-# LƯU Ý:
-# - Chỉ Hyprland hỗ trợ config dạng Lua. Hyprlock/Hypridle chỉ nhận hyprlang
-#   (không có Lua) nên phần dưới vẫn giữ dạng attrset Nix.
-# - Phải bật thêm ở configuration.nix (system-level): programs.hyprland.enable,
-#   xdg.portal, security.pam.services.hyprlock (xem hướng dẫn cuối file khi present).
 { pkgs, lib, ... }:
-
 {
-  # App cần thiết cho Hyprland hoạt động đầy đủ, khai báo ngay trong file này
-  # để tự chứa (self-contained), không phụ thuộc packages.nix bên ngoài.
   home.packages = with pkgs; [
-    alacritty              # terminal chính dùng trong keybind
-    grim                  # chụp màn hình
-    slurp                 # chọn vùng màn hình
-    wl-clipboard          # clipboard Wayland
-    cliphist              # lịch sử clipboard
-    rofi                  # app launcher + window switcher (thay Noctalia launcher)
-    brightnessctl         # chỉnh độ sáng
-    playerctl             # điều khiển media
-    hyprpicker             # color picker
-    hyprcursor             # cursor theme engine của Hyprland
-    hyprsunset             # blue light filter (giống redshift)
-    pyprland               # scratchpad, tính năng mở rộng cho Hyprland
+    alacritty              
+    grim                  
+    slurp                 
+    wl-clipboard          
+    cliphist              
+    rofi                  
+    brightnessctl         
+    playerctl             
+    hyprpicker             
+    hyprcursor             
+    hyprsunset             
+    pyprland               
   ];
 
   wayland.windowManager.hyprland = {
     enable = true;
     xwayland.enable = true;
-
-    # Tắt systemd integration của Home Manager vì đã dùng UWSM
-    # (programs.hyprland.withUWSM = true ở configuration.nix) — 2 bên
-    # cùng quản lý session sẽ xung đột nếu để cả hai bật.
     systemd.enable = false;
-
     configType = "lua";
-
     settings = { };
-
-    # Cấu hình Hyprland viết bằng Lua trực tiếp.
     extraConfig = ''
       local mod = "SUPER"
-      local terminal = "alacritty"
+      local terminal = "foot"
 -- Autostart 
 hl.on("hyprland.start", function()
    hl.exec_cmd("hypridle")
    hl.exec_cmd("noctalia")
-   -- polkit agent của Hyprland (unit do package cung cấp, không enable global
-   -- vì KDE cũng có agent riêng -> sẽ tranh slot agent)
    hl.exec_cmd("systemctl --user start --no-block hyprpolkitagent.service")
  end) 
 -- Monitor — ép scale = 1 
@@ -60,30 +38,26 @@ hl.on("hyprland.start", function()
         scale    = 1,
       })
 
-      -- Noctalia: cửa sổ settings nổi giữa màn hình
       hl.window_rule({
         match = { class = "dev.noctalia.Noctalia" },
         float = true,
         size = { 1080, 920 },
       })
 
-      -- General / decoration / animation / input
       hl.config({
         general = {
           gaps_in     = 4,
           gaps_out    = 8,
           border_size = 2,
-          -- layout scrolling: mở cửa sổ mới thành cột, cuộn sang 2 bên (tích hợp sẵn trong Hyprland)
           layout      = "scrolling",
         },
 
-        -- Tuỳ chỉnh scrolling layout
         scrolling = {
-          column_width            = 0.5,   -- độ rộng cột mới (nửa màn hình)
-          fullscreen_on_one_column = true, -- chỉ còn 1 cột thì fullscreen
-          focus_fit_method         = 1,    -- khi focus, kéo cột đó vào vừa màn hình
-          follow_focus             = true, -- tự cuộn theo cửa sổ đang focus
-          wrap_focus               = true, -- focus vòng lại đầu/cuối
+          column_width            = 0.5,   
+          fullscreen_on_one_column = true, 
+          focus_fit_method         = 1,    
+          follow_focus             = true, 
+          wrap_focus               = true, 
           direction                = "right",
         },
 
@@ -114,46 +88,41 @@ hl.on("hyprland.start", function()
       hl.bind(mod .. " + Q", hl.dsp.window.close())
       hl.bind(mod .. " + M", hl.dsp.exit())
       hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-      hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))  -- phóng to nhưng vẫn giữ shell bar
-      hl.bind(mod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))  -- app launcher (đọc .desktop XDG)
+      hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))  
+      hl.bind(mod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))  
       hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock")) 		
-      hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+      -- Print: chọn vùng, lưu vào ~/Pictures/Screenshots và copy vào clipboard
+hl.bind("Print", hl.dsp.exec_cmd(
+  [[mkdir -p "$HOME/Pictures/Screenshots"; f="$HOME/Pictures/Screenshots/$(date +%F_%H-%M-%S).png"; g=$(slurp) && grim -g "$g" "$f" && wl-copy < "$f"]]
+))
 
-      -- Volume / Mute (Noctalia tự bật OSD + âm thanh khi đổi volume)
+-- Shift+Print: chụp toàn màn hình
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(
+  [[mkdir -p "$HOME/Pictures/Screenshots"; f="$HOME/Pictures/Screenshots/$(date +%F_%H-%M-%S).png"; grim "$f" && wl-copy < "$f"]]
+))
       hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), { locked = true, repeating = true })
       hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), { locked = true, repeating = true })
       hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked = true, repeating = true })
-
-      -- Brightness (Noctalia tự bật OSD khi đổi độ sáng)
       hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), { locked = true, repeating = true })
       hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), { locked = true, repeating = true })
-
       hl.bind(mod .. " + 1", hl.dsp.focus({ workspace = 1 }))
       hl.bind(mod .. " + 2", hl.dsp.focus({ workspace = 2 }))
       hl.bind(mod .. " + 3", hl.dsp.focus({ workspace = 3 }))
       hl.bind(mod .. " + 4", hl.dsp.focus({ workspace = 4 }))
       hl.bind(mod .. " + 5", hl.dsp.focus({ workspace = 5 }))
-
-      -- Scrolling layout: Alt+Tab chuyển cửa sổ/cột trong cùng workspace
-      hl.bind("ALT + Tab", hl.dsp.layout("focus r"))         -- chuyển sang cột tiếp theo
-      hl.bind("ALT + SHIFT + Tab", hl.dsp.layout("focus l")) -- chuyển về cột trước
-      -- Cuộn / phóng to thu gọn cột
-      hl.bind(mod .. " + J", hl.dsp.layout("move -col"))     -- cuộn trái
-      hl.bind(mod .. " + L", hl.dsp.layout("move +col"))     -- cuộn phải
-
+      hl.bind("ALT + Tab", hl.dsp.layout("focus r"))         
+      hl.bind("ALT + SHIFT + Tab", hl.dsp.layout("focus l")) 
+      hl.bind(mod .. " + J", hl.dsp.layout("move -col"))     
+      hl.bind(mod .. " + L", hl.dsp.layout("move +col"))     
       hl.bind(mod .. " + SHIFT + 1", hl.dsp.window.move({ workspace = 1 }))
       hl.bind(mod .. " + SHIFT + 2", hl.dsp.window.move({ workspace = 2 }))
       hl.bind(mod .. " + SHIFT + 3", hl.dsp.window.move({ workspace = 3 }))
       hl.bind(mod .. " + SHIFT + 4", hl.dsp.window.move({ workspace = 4 }))
       hl.bind(mod .. " + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }))
-
-      -- Mouse binds (tương đương bindm)
       hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
       hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
     '';
   };
-
-  # Lock screen — hyprlock chỉ hỗ trợ hyprlang (không có Lua) nên giữ dạng attrset.
   programs.hyprlock = {
     enable = true;
     settings = {
@@ -164,8 +133,6 @@ hl.on("hyprland.start", function()
           blur_passes = 2;
         }
       ];
-      # Trường nhập password — hiện ngay khi khóa / ấn phím bất kỳ để vào lại.
-      # LƯU Ý: hyprlock >= 0.6 đổi tên section `input` thành `input-field`.
       "input-field" = {
         monitor = "";
         size = "250, 60";
@@ -194,7 +161,6 @@ hl.on("hyprland.start", function()
     };
   };
 
-  # Idle management — hypridle cũng chỉ nhận hyprlang qua `settings`.
   services.hypridle = {
     enable = true;
     settings = {
@@ -213,9 +179,5 @@ hl.on("hyprland.start", function()
     };
   };
 
-  # Hyprland đã tự chạy hypridle qua exec_cmd ở trên, nên bỏ autostart của
-  # systemd unit: KDE Plasma cũng kích hoạt graphical-session.target, nếu để
-  # nguyên thì hypridle chạy cả trong KDE và gọi hyprlock (chỉ dùng được trong
-  # Hyprland) -> hỏng khoá màn hình của KDE.
   systemd.user.services.hypridle.Install.WantedBy = lib.mkForce [ ];
 }

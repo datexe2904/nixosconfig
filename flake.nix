@@ -16,6 +16,11 @@
       url = "github:xddxdd/nix-cachyos-kernel";
     };
 
+    zalo-for-linux = {
+      url = "github:VN-Linux-Family/zalo-for-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -23,7 +28,6 @@
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    # Thành công => upstream đã sửa => xóa overlays.nix và dòng nixpkgs.overlays.
     packages.x86_64-linux.hyprland-no-overlay = nixpkgs.legacyPackages.x86_64-linux.hyprland;
 
     nixosConfigurations.nixos-btw = nixpkgs.lib.nixosSystem {
@@ -36,6 +40,7 @@
         ./configuration.nix
         home-manager.nixosModules.default
         inputs.fcitx5-lotus.nixosModules.fcitx5-lotus
+        inputs.zalo-for-linux.nixosModules.default
         {
           home-manager.users.nixos-user = import ./home.nix;
           home-manager.backupFileExtension = "backup";
@@ -44,3 +49,4 @@
     };
   };
 }
+	

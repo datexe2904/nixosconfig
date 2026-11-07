@@ -1,4 +1,4 @@
-# Bootloader và cấu hình filesystem (btrfs).
+#bootloader
 { ... }:
 
 {

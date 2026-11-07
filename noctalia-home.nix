@@ -3,7 +3,7 @@
 {
   programs.noctalia = {
     enable = true;
-    systemd.enable = false; # Đã đổi thành false để tránh tự khởi động khi vào KDE Plasma
+    systemd.enable = false; 
     settings = {
       theme = {
         mode = "dark";
