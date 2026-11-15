@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -9,7 +9,7 @@
     noto-fonts-color-emoji
     networkmanagerapplet
     git
-    gnumake
+    hyprpolkitagent
     libva-utils
     intel-media-driver
     libva-vdpau-driver
@@ -21,5 +21,6 @@
     slurp
     wl-clipboard
     corefonts
+    inputs.jotty.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

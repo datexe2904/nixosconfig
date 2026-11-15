@@ -15,19 +15,21 @@ Cấu trúc
 ├── input-method.nix
 ├── kernel.nix
 ├── packages.nix
+├── power.nix
+├── sleep.nix
 │
 ├── home.nix
 ├── chrome-home.nix
-├── iris-home.nix
-├── mango-home.nix
-├── niri-home.nix
+├── hyprland.nix
+├── konsole-home.nix
+├── konsole/
 ├── noctalia-home.nix
-├── polkit-agent-home.nix
+├── power-home.nix
 ├── shell.nix
-├── theme-home.nix
-└── unilume.nix
+├── shutdown-home.nix
+└── theme-home.nix
 ```
 CPU: 13th Gen Intel(R) Core(TM) i7-13700H (12+8) @ 5.00 GHz
-DE: Gnome 50.2
-WM: Mango + Niri + Noctalia
+DE: KDE Plasma 6 (SDDM)
+WM: Hyprland (UWSM) + Noctalia
 Config cho cá nhân, cảm ơn

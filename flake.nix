@@ -1,12 +1,15 @@
 {
   description = "NixOS Master Flake";
-
+  
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/master";
 
     noctalia.url = "github:noctalia-dev/noctalia";
 
-
+    jotty = {
+  url = "github:justanoobcoder/jotty";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
     fcitx5-lotus = {
       url = "github:LotusInputMethod/fcitx5-lotus";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +39,6 @@
       specialArgs = { inherit inputs; };
 
       modules = [
-        ./hardware-configuration.nix
         ./configuration.nix
         home-manager.nixosModules.default
         inputs.fcitx5-lotus.nixosModules.fcitx5-lotus

@@ -18,4 +18,14 @@
     "net.ipv4.tcp_congestion_control" = "bbr";
     "vm.swappiness" = 10;
   };
+
+  # i915 trên Iris Xe (Raptor Lake-P) hay treo cả GPU khi Panel Self Refresh /
+  # Frame Buffer Compression bật, nhất là lúc có app mới tạo GL context
+  # (log: "GPU HANG: ecode 12:1:...", sau đó plasmashell mất context).
+  # Tắt PSR + FBC để tránh treo; đổi lại tốn thêm chút pin.
+  # Xoá khi kernel/Mesa đã sửa (theo dõi https://gitlab.freedesktop.org/drm/i915/-/issues).
+  boot.kernelParams = [
+    "i915.enable_psr=0"
+    "i915.enable_fbc=0"
+  ];
 }
