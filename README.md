@@ -20,16 +20,16 @@ Cấu trúc
 │
 ├── home.nix
 ├── chrome-home.nix
-├── hyprland.nix
 ├── konsole-home.nix
 ├── konsole/
 ├── noctalia-home.nix
 ├── power-home.nix
 ├── shell.nix
 ├── shutdown-home.nix
-└── theme-home.nix
+├── theme-home.nix
+└── umbriel.nix
 ```
 CPU: 13th Gen Intel(R) Core(TM) i7-13700H (12+8) @ 5.00 GHz
 DE: KDE Plasma 6 (SDDM)
-WM: Hyprland (UWSM) + Noctalia
+WM: Umbriel + Noctalia
 Config cho cá nhân, cảm ơn

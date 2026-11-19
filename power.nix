@@ -29,7 +29,7 @@
       INTEL_GPU_MAX_FREQ_ON_AC = 1500;
       INTEL_GPU_BOOST_FREQ_ON_AC = 1500;
       INTEL_GPU_MIN_FREQ_ON_BAT = 300;
-      INTEL_GPU_MAX_FREQ_ON_BAT = 1100; # trước là 800, Hyprland blur/animation cần GPU thoải mái hơn
+      INTEL_GPU_MAX_FREQ_ON_BAT = 1100; # trước là 800, blur/animation của compositor cần GPU thoải mái hơn
       INTEL_GPU_BOOST_FREQ_ON_BAT = 1100;
     };
   };

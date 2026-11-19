@@ -15,6 +15,7 @@
     ./packages.nix
     ./power.nix
     ./sleep.nix
+    inputs.umbriel.nixosModules.default
   ];
   zramSwap = {
 	enable = true;
@@ -30,8 +31,14 @@
       auto-optimise-store = true;
       experimental-features = [ "nix-command" "flakes" ];
 
-      extra-substituters = [ "https://noctalia.cachix.org" ];
-      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+      extra-substituters = [
+        "https://noctalia.cachix.org"
+        "https://umbriel.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+      ];
     };
   };
 
@@ -99,43 +106,16 @@
     extraSpecialArgs = { inherit inputs; };
   };
 
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;   
-                       
-  };
+  programs.umbriel.enable = true;
 
-  environment.sessionVariables = {
-    WLR_NO_HARDWARE_CURSORS = "1";   
-  };
-
-  xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
-    configPackages = [ pkgs.hyprland ];
-  };
-
-  security.pam.services.hyprlock = { };
-
-  # Workaround cho hyprpolkitagent 0.2.0 build hỏng (nixpkgs 2026-11-10):
-  # hyprgraphics-0.6.0.pc có "Requires: ... glesv2" nhưng không propagate
-  # libglvnd, nên CMake báo:
-  #   Package 'glesv2', required by 'hyprgraphics', not found
-  #   The following required packages were not found: hyprtoolkit, hyprgraphics
-  # Chỉ cần thêm libglvnd vào buildInputs là build được.
-  # Xoá khối này khi nixpkgs sửa xong (kiểm tra: nix build nixpkgs#hyprpolkitagent).
+  # Workaround cho dwarfs-0.15.8 test hỏng (nixpkgs 2026-11-10):
+  # 6 test dwarfsextract_format_test (pwb/raw/xar) abort với
+  # "terminate called without an active exception".
+  # Hydra cũng reproduce: https://github.com/NixOS/nixpkgs/issues/585413
+  # Chỉ loại đúng suite test này; các test còn lại vẫn chạy.
+  # Xoá khối này khi nixpkgs sửa xong (kiểm tra: nix build nixpkgs#dwarfs).
   nixpkgs.overlays = [
     (final: prev: {
-      hyprpolkitagent = prev.hyprpolkitagent.overrideAttrs (old: {
-        buildInputs = (old.buildInputs or [ ]) ++ [ prev.libglvnd ];
-      });
-
-      # Workaround cho dwarfs-0.15.8 test hỏng (nixpkgs 2026-11-10):
-      # 6 test dwarfsextract_format_test (pwb/raw/xar) abort với
-      # "terminate called without an active exception".
-      # Hydra cũng reproduce: https://github.com/NixOS/nixpkgs/issues/585413
-      # Chỉ loại đúng suite test này; các test còn lại vẫn chạy.
-      # Xoá khối này khi nixpkgs sửa xong (kiểm tra: nix build nixpkgs#dwarfs).
       dwarfs = prev.dwarfs.overrideAttrs (old: {
         env = (old.env or { }) // {
           GTEST_FILTER = "${old.env.GTEST_FILTER}:dwarfs/dwarfsextract_format_test*";

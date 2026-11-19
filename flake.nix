@@ -6,6 +6,10 @@
 
     noctalia.url = "github:noctalia-dev/noctalia";
 
+    # Nhánh cachix trỏ tới commit mới nhất đã build sẵn binary.
+    # Không đặt inputs.umbriel.inputs.nixpkgs.follows để store path khớp cache.
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
     jotty = {
   url = "github:justanoobcoder/jotty";
   inputs.nixpkgs.follows = "nixpkgs";
@@ -31,8 +35,6 @@
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    packages.x86_64-linux.hyprland-no-overlay = nixpkgs.legacyPackages.x86_64-linux.hyprland;
-
     nixosConfigurations.nixos-btw = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 

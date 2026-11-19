@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  # KDE PowerDevil vẫn chạy trong phiên Hyprland (plasma6 enable + D-Bus
+  # KDE PowerDevil vẫn chạy trong phiên Wayland (plasma6 enable + D-Bus
   # activation) và giữ inhibitor handle-lid-switch/handle-power-key, nên nó
   # CHẶN logind xử lý nắp/máy. Vì vậy phải cấu hình cho PowerDevil luôn.
   #
@@ -12,7 +12,7 @@
   #
   # -> nắp: Sleep + SuspendThenHibernate (suspend 30' rồi hibernate),
   #    nút nguồn: Shutdown,
-  #    tắt auto-suspend của PowerDevil để chỉ hypridle điều khiển idle.
+  #    tắt auto-suspend của PowerDevil để chỉ swayidle điều khiển idle.
   xdg.configFile."powerdevilrc".text = ''
     [AC][SuspendAndShutdown]
     AutoSuspendAction=0

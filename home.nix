@@ -2,11 +2,12 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.umbriel.homeModules.default
     ./chrome-home.nix
     ./shell.nix
     ./theme-home.nix
     ./konsole-home.nix
-    ./hyprland.nix
+    ./umbriel.nix
     ./noctalia-home.nix
     ./shutdown-home.nix
     ./power-home.nix
