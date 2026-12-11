@@ -1,0 +1,166 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 46,
+    "spacing": 4,
+    "margin-top": 8,
+    "margin-left": 12,
+    "margin-right": 12,
+    "margin-bottom": 0,
+
+    "modules-left": [
+        "custom/arch",
+        "ext/workspaces",
+        "custom/sep",
+        "cpu",
+        "custom/sep",
+        "memory",
+        "custom/sep",
+        "mpris"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "custom/cpucat",
+        "custom/sep",
+        "wireplumber",
+        "custom/sep",
+        "backlight",
+        "custom/sep",
+        "bluetooth",
+        "custom/sep",
+        "battery",
+        "custom/sep",
+        "custom/clipboard",
+        "custom/sep",
+        "tray",
+        "custom/sep",
+        "custom/logout"
+    ],
+
+    "ext/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}",
+        "on-click": "activate",
+        "persistent-workspaces": {
+            "*": 9
+        }
+    },
+
+    "custom/arch": {
+        "format": " datexe",
+        "tooltip": false
+    },
+
+    "custom/cpucat": {
+        "exec": "~/.config/waybar/scripts/catloop.sh"
+    },
+
+    "ext/window": {
+        "max-length": 40,
+        "seperate-outputs": false
+    },
+
+    "mpris": {
+        "format": " {artist} - {title}",
+        "format-paused": "󰐊 {artist} - {title}",
+        "max-length": 45,
+        "tooltip": true,
+        "player": "drift"
+    },
+
+    "wireplumber": {
+        "format": "Vol: {volume}%",
+        "format-muted": "Muted",
+        "on-click": "pavucontrol"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "☀ {percent}%",
+        "tooltip": false,
+        "on-click": "brightnessctl set +10%",
+        "on-click-right": "brightnessctl set 10%-"
+    },
+
+    "bluetooth": {
+        "format": "󰂯 {status}",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲 off",
+        "format-on": "󰂯 on",
+        "format-connected": "󰂱 {device_alias}",
+        "format-no-controller": "󰂲",
+        "max-length": 22,
+        "tooltip": true,
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "interval": 10,
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "Bat: {capacity}% {icon}",
+        "format-plugged": "Bat: {capacity}% 󰚥",
+        "format-alt": "Bat: {capacity}%  {time}",
+        "format-time": "{H}:{M}",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "custom/clipboard": {
+        "exec": "~/.config/waybar/scripts/clipboard.sh",
+        "interval": 2,
+        "tooltip": true,
+        "tooltip-format": "Clipboard history\nLeft-click: pick\nRight-click: clear",
+        "on-click": "sh -c 'cliphist list | fuzzel --dmenu -p Clipboard | cliphist decode | wl-copy'",
+        "on-click-right": "cliphist wipe"
+    },
+
+    "tray": {
+        "spacing": 10
+    },
+
+    "clock": {
+        "interval": 30,
+        "format": "{:%H:%M  %d/%m/%Y}",
+        "format-alt": "{:%A, %d %B %Y}",
+        "tooltip-format": "{:%A, %d %B %Y}"
+    },
+
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "tooltip": false
+    },
+
+    "memory": {
+        "interval": 1,
+        "format": "Ram: {used:.2f}GiB"
+    },
+
+    "network": {
+        "format": "Connected",
+        "format-disconnected": "Disconnected ⚠"
+    },
+
+    "custom/sep": {
+        "format": "|",
+        "interval": "once"
+    },
+
+    "custom/logout": {
+        "format": "󰍃",
+        "tooltip": true,
+        "tooltip-format": "Logout Niri\nRight-click: power menu",
+        "on-click": "niri msg action quit",
+        "on-click-right": "wlogout"
+    }
+}

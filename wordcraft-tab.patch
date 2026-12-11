@@ -1,0 +1,16 @@
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index 0020c1c..39a6931 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -895,7 +895,10 @@ fn show_pages(app: &mut WordApp, ui: &mut Ui, layout: &Arc<DocLayout>, full: Rec
+         // Hide White Space cuts each page to its text area: without the bodies the pages show whole.
+         .bodies(&bodies)
+         .navigation(navigation_options(animations))
+-        .editor(craft::ui::primitives::EditorPurpose::Text)
++        // `EditorPurpose::Code`, not `Text`: the framework keeps Tab in an editor part of that
++        // purpose, so Tab indents the paragraph instead of egui taking it to move focus (the
++        // ribbon and other controls), which is what `Text` did.
++        .editor(craft::ui::primitives::EditorPurpose::Code)
+         .inactive_edits(inactive_edits)
+         .rulers(show_rulers)
+         .snap(crate::objects::snap(app, layout))
